@@ -1,0 +1,526 @@
+/* Splash & Onboarding */
+.splash-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+  background: radial-gradient(circle at 50% 35%, rgba(45, 91, 255, 0.12), transparent 55%), var(--bg-canvas);
+}
+
+.splash-emblem {
+  width: 104px;
+  height: 104px;
+  border-radius: 28px;
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(214, 185, 130, 0.14);
+  animation: vaultPulse 2s ease-in-out infinite;
+  object-fit: cover;
+}
+
+@keyframes vaultPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.splash-title {
+  margin-top: 24px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.splash-tagline {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 320px;
+}
+
+.onboarding-wrap {
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px 22px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.onboarding-hero {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.onboarding-orb {
+  width: 96px;
+  height: 96px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, rgba(214, 185, 130, 0.18), rgba(45, 91, 255, 0.12));
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.onboarding-quote {
+  font-size: clamp(1.45rem, 4vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  max-width: 460px;
+}
+
+.onboarding-sub {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  max-width: 400px;
+}
+
+.dots-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: width var(--transition-fast), background var(--transition-fast);
+}
+
+.dot.active {
+  width: 24px;
+  background: var(--accent-gold);
+}
+
+/* PIN Pad & Lock Screen */
+.lock-wrap {
+  min-height: 100dvh;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.lock-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  border: 1px solid var(--border-gold);
+  object-fit: cover;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+}
+
+.lock-logo.unlocking {
+  transform: scale(1.16) rotate(8deg);
+  opacity: 0.2;
+}
+
+.pin-dots {
+  display: flex;
+  gap: 14px;
+  margin: 8px 0 4px;
+}
+
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.pin-dot.filled {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  transform: scale(1.12);
+}
+
+.pin-dot.error {
+  border-color: var(--accent-red);
+  background: var(--accent-red);
+}
+
+.keypad {
+  width: 100%;
+  max-width: 310px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.key-btn {
+  height: 64px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 1.4rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms ease, background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.key-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.key-btn:active {
+  transform: scale(0.93);
+  background: var(--accent-gold-soft);
+  border-color: var(--border-gold);
+}
+
+.key-btn-muted {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Recovery Phrase Grid */
+.phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .phrase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.phrase-word {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+}
+
+.phrase-index {
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+  min-width: 18px;
+}
+
+/* Home Dashboard */
+.home-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emergency-banner-btn {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #D93834, #9E1F1C);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-red);
+  margin-bottom: 18px;
+  text-align: left;
+  transition: transform var(--transition-fast), filter var(--transition-fast);
+}
+
+.emergency-banner-btn:hover {
+  filter: brightness(1.06);
+}
+
+.emergency-banner-btn:active {
+  transform: scale(0.985);
+}
+
+.readiness-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 480px) {
+  .readiness-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .ring-wrap {
+    margin: 0 auto;
+  }
+}
+
+.ring-wrap {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-pct {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ring-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 680px) {
+  .quick-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.quick-tile {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  min-height: 104px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.quick-tile:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.quick-tile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-navy-soft);
+  color: #93B4FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Emergency Mode Screen */
+.emergency-mode-page {
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 0%, rgba(229, 57, 53, 0.2), transparent 45%), var(--bg-canvas);
+}
+
+.emergency-call-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 600px) {
+  .emergency-call-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.call-mega-btn {
+  min-height: 84px;
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.call-mega-btn.sos {
+  background: var(--accent-red);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-red);
+}
+
+.call-mega-btn.contact {
+  background: var(--accent-navy);
+  color: #FFFFFF;
+}
+
+.med-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.med-fact-box {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.med-fact-box .label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.med-fact-box .value {
+  margin-top: 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Emergency Card Preview */
+.id-hero-card {
+  background: linear-gradient(145deg, #161B26, #0D1017);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  color: #F5F7FA;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+}
+
+.id-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.avatar-photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 1.5px solid var(--border-gold);
+  background: #1D2230;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.qr-frame {
+  background: #FFFFFF;
+  padding: 14px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Vault Document Cards */
+.vault-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .doc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doc-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gap-item:last-child {
+  border-bottom: none;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
